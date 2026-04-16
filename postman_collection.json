@@ -1,0 +1,149 @@
+{
+  "info": {
+    "name": "Student Management System API",
+    "description": "Complete API collection for testing Student Management System backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/health"
+      }
+    },
+    {
+      "name": "Add Student 1 (John Doe)",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/students",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "name", "value": "John Doe", "type": "text" },
+            { "key": "course", "value": "Computer Science", "type": "text" },
+            { "key": "year", "value": "2", "type": "text" },
+            { "key": "date_of_birth", "value": "2002-05-15", "type": "text" },
+            { "key": "email", "value": "john.doe@example.com", "type": "text" },
+            { "key": "mobile_number", "value": "9876543210", "type": "text" },
+            { "key": "gender", "value": "Male", "type": "text" },
+            { "key": "address", "value": "123 Main Street, Mumbai, Maharashtra 400001", "type": "text" },
+            { "key": "photo", "type": "file", "src": "", "description": "Optional: select an image file" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Add Student 2 (Jane Smith)",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/students",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "name", "value": "Jane Smith", "type": "text" },
+            { "key": "course", "value": "Electronics Engineering", "type": "text" },
+            { "key": "year", "value": "3", "type": "text" },
+            { "key": "date_of_birth", "value": "2001-08-22", "type": "text" },
+            { "key": "email", "value": "jane.smith@example.com", "type": "text" },
+            { "key": "mobile_number", "value": "8765432109", "type": "text" },
+            { "key": "gender", "value": "Female", "type": "text" },
+            { "key": "address", "value": "456 Park Avenue, Delhi, 110001", "type": "text" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Add Student 3 (Rahul Kumar)",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/students",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "name", "value": "Rahul Kumar", "type": "text" },
+            { "key": "course", "value": "Mechanical Engineering", "type": "text" },
+            { "key": "year", "value": "1", "type": "text" },
+            { "key": "date_of_birth", "value": "2003-12-10", "type": "text" },
+            { "key": "email", "value": "rahul.kumar@example.com", "type": "text" },
+            { "key": "mobile_number", "value": "7654321098", "type": "text" },
+            { "key": "gender", "value": "Male", "type": "text" },
+            { "key": "address", "value": "789 Gandhi Road, Pune, Maharashtra 411001", "type": "text" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get All Students",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/students"
+      }
+    },
+    {
+      "name": "Get All Students (Search by name)",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/students?search=john"
+      }
+    },
+    {
+      "name": "Get All Students (Filter by course)",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/students?course=Computer Science"
+      }
+    },
+    {
+      "name": "Get All Students (Filter by year)",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/students?year=2"
+      }
+    },
+    {
+      "name": "Get All Students (Filter by gender)",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/students?gender=Female"
+      }
+    },
+    {
+      "name": "Get Student by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/students/1"
+      }
+    },
+    {
+      "name": "Update Student (ID 1)",
+      "request": {
+        "method": "PUT",
+        "url": "{{base_url}}/students/1",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "name", "value": "John D. Updated", "type": "text" },
+            { "key": "course", "value": "Data Science", "type": "text" },
+            { "key": "year", "value": "3", "type": "text" },
+            { "key": "mobile_number", "value": "9999888877", "type": "text" },
+            { "key": "address", "value": "999 Updated Street, Bangalore, Karnataka 560001", "type": "text" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Delete Student (ID 3)",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base_url}}/students/3"
+      }
+    }
+  ]
+}
